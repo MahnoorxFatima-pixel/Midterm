@@ -1,0 +1,217 @@
+/* IMPORTS */
+@import url("fontawesome-all.min.css");
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,600italic|Roboto+Slab:400,700");
+
+/* COLOR SYSTEM */
+:root {
+  primary: f56a6a;
+  secondary: 6c63ff;
+  accent: ffb347;
+  background: ffffff;
+  text: 3d4449;
+  light-text: 7f888f;
+  border: rgba(210, 215, 217, 0.75);
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* BODY */
+body {
+  background: var(background);
+  color: var(-ight-text);
+  font-family: "Open Sans", sans-serif;
+  font-size: 13pt;
+  line-height: 1.6;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  color: var(text);
+  font-family: "Roboto Slab", serif;
+  font-weight: 700;
+  margin-bottom: 1em;
+}
+
+h1 { font-size: 3em; }
+h2 { font-size: 2em; }
+h3 { font-size: 1.4em; }
+
+/* TEXT */
+p {
+  margin-bottom: 1.5em;
+}
+
+/* LINKS */
+a {
+  color: var(primary);
+  text-decoration: none;
+  border-bottom: 1px dotted;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: var(secondary);
+}
+
+/* LAYOUT */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -1.5em;
+}
+.row > * {
+  padding-left: 1.5em;
+}
+
+.col-6 { width: 50%; }
+.col-12 { width: 100%; }
+
+/* HEADER */
+#header {
+  position: sticky;
+  top: 0;
+  background: white;
+  border-bottom: 5px solid var(primary);
+  padding: 2em 0;
+  z-index: 1000;
+}
+
+/* SIDEBAR */
+#sidebar {
+  width: 26em;
+  background: #f8f9fb;
+  border-right: 2px solid var(border);
+  padding: 2em;
+}
+
+/* MAIN */
+#main {
+  flex: 1;
+  padding: 2em 4em;
+}
+
+/* BANNER */
+#banner {
+  display: flex;
+  gap: 2em;
+  padding: 4em 0;
+}
+#banner .content { width: 50%; }
+#banner .image { width: 50%; }
+
+.image img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* HERO (GRADIENT) */
+.hero {
+  background: linear-gradient(135deg, var(primary), var(secondary));
+  color: white;
+  padding: 4em;
+  border-radius: 10px;
+}
+
+/* BUTTONS */
+.button {
+  background: var(primary);
+  color: white !important;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75em 2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background: var(secondary);
+  transform: scale(1.05);
+}
+
+/* CARDS */
+.card {
+  background: #fff;
+  border-left: 5px solid var(primary);
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* ANIMATION */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HIGHLIGHT */
+.highlight {
+  color: var(primary);
+  font-weight: bold;
+}
+
+/* SECTION SPACING */
+section {
+  margin-bottom: 4em;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(primary);
+  border-radius: 10px;
+}
+
+/* FOOTER */
+#footer {
+  font-size: 0.9em;
+  color: #9fa3a6;
+}
+
+/* DARK MODE */
+body.dark {
+  background: 1e1e1e;
+  text: ffffff;
+  light-text: cccccc;
+  border: 333;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  body {
+    font-size: 11pt;
+  }
+
+  #banner {
+    flex-direction: column;
+  }
+
+  #banner .content,
+  #banner .image {
+    width: 100%;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
